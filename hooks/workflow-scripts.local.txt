@@ -1,0 +1,4 @@
+# Repository scripts that only this repository ships.
+#
+# The line format matches hooks/workflow-scripts.txt. An entry may not repeat
+# a shared entry. Each entry needs individual human approval.
