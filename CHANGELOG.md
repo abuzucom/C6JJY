@@ -14,7 +14,12 @@ into the entry. Dates never decrease. Ask the active human when a date is in
 doubt.
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] (2026-12-24)
+## [0.1.1] (2026-12-24)
+
+### Fixed
+- Correct the known limits in `docs/template-drift.md`. The record names
+  the `actions/checkout` failure on SHA-256 repositories. The record drops
+  three scripts that pass here and one claim about source issues.
 
 ### Added
 - Adopt the `abuzucom/agents` policy template at release `v2.81.1`, commit

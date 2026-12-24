@@ -72,19 +72,20 @@ This repository stores SHA-256 object IDs with 64 characters. Parts of the
 template and the review engine accept 40 characters only. These checks fail
 here until the sources accept 64 characters:
 
+- Every workflow job fails in `actions/checkout` at the pinned commit
+  `11d5960a326750d5838078e36cf38b85af677262`. The action creates a SHA-1
+  repository. Git then refuses the SHA-256 remote. No later step runs.
 - `scripts/check_test_first.py` rejects a 64-character revision. The
   test-first step in `sync-check.yml` fails.
 - `gate-integrity.yml`, `policy-size-report.yml`, `quality-review-pr.yml`,
   and `security-review-pr.yml` reject a 64-character head ID.
-- `scripts/check_compliance_tree.py` builds a store that holds no
-  64-character object.
+- A local run of `scripts/check_compliance_tree.py` failed with a
+  64-character tree ID. No test has confirmed the cause.
 - The `abuzucom/agents-personas` engine rejects a 64-character base or head
   ID. No persona review completes.
-- `scripts/advance_personas_pin.py`, `scripts/report_adoption_status.py`,
-  and the digest history in `scripts/sync.py` match 40-character IDs only.
 
-The template files stay byte-identical. Issues in the source repositories
-track the fixes.
+The template files stay byte-identical. The fixes belong in the source
+repositories. This repository keeps SHA-256 object IDs.
 
 ## Open setup
 
@@ -92,5 +93,5 @@ track the fixes.
   and response targets from a maintainer.
 - The review callers need the `OLLAMA_API_KEY` repository secret.
 - Branch protection and required checks live in repository settings.
-- The first adoption pull request needs the `gate-change-approved` label
-  from a maintainer.
+- The first adoption pull request needs a maintainer approval for the gate
+  integrity job.
